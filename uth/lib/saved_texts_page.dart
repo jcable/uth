@@ -12,7 +12,7 @@ import 'text_editor.dart';
 import 'reading_page.dart';
 import 'help.dart';
 
-enum _MenuAction { settings, about }
+enum _MenuAction { settings, about, help }
 
 class SavedTextsPage extends StatelessWidget {
   const SavedTextsPage({
@@ -142,11 +142,16 @@ class SavedTextsPage extends StatelessWidget {
                 Navigator.of(context).push(
                   MaterialPageRoute<void>(builder: (_) => const AboutPage()),
                 );
+              case _MenuAction.help:
+                Navigator.of(context).push(
+                  MaterialPageRoute<void>(builder: (_) => const HelpText()),
+                );
             }
           },
           itemBuilder: (context) => const [
             PopupMenuItem(value: _MenuAction.settings, child: Text('Settings')),
             PopupMenuItem(value: _MenuAction.about, child: Text('About')),
+            PopupMenuItem(value: _MenuAction.help, child: Text('Help')),
           ],
         ),
       ],
