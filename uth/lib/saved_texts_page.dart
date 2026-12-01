@@ -144,7 +144,10 @@ class SavedTextsPage extends StatelessWidget {
                 );
               case _MenuAction.help:
                 Navigator.of(context).push(
-                  MaterialPageRoute<void>(builder: (_) => const HelpText()),
+                  MaterialPageRoute<void>(builder: (_) => Scaffold(
+    appBar: AppBar(title: const Text('Help')),
+    body: const HelpText()),
+    ),
                 );
             }
           },
