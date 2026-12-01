@@ -168,6 +168,7 @@ flutter:
 
   assets:
     - assets/about.md
+    - assets/help.md
 
   # To add assets to your application, add an assets section, like this:
   # assets:
