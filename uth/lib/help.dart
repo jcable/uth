@@ -15,9 +15,7 @@ class _HelpTextState extends State<HelpText> {
   );
 
   @override
-  Widget build(BuildContext context) => Scaffold(
-    appBar: AppBar(title: const Text('Help')),
-    body: FutureBuilder<String>(
+  Widget build(BuildContext context) => FutureBuilder<String>(
       future: _helpText,
       builder: (context, snapshot) {
         if (snapshot.connectionState != ConnectionState.done) {
@@ -32,13 +30,12 @@ class _HelpTextState extends State<HelpText> {
           );
         }
         if (!snapshot.hasData) {
-          return const Center(child: Text('About content is unavailable.'));
+          return const Center(child: Text('Add a text to start practicing your reading.'));
         }
         return Markdown(
           data: snapshot.data!,
           padding: const EdgeInsets.all(24),
         );
       },
-    ),
   );
 }
