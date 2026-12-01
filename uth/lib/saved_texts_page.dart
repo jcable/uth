@@ -10,6 +10,7 @@ import 'settings_page.dart';
 import 'text_classes.dart';
 import 'text_editor.dart';
 import 'reading_page.dart';
+import 'help.dart';
 
 enum _MenuAction { settings, about }
 
@@ -170,7 +171,7 @@ class SavedTextsPage extends StatelessWidget {
         Expanded(
           child: texts.isEmpty
               ? const Center(
-                  child: Text('Add a text to start practicing your reading.'),
+                  child: HelpText(),
                 )
               : ListView.builder(
                   itemCount: texts.length,
