@@ -70,19 +70,25 @@ class _MyAppState extends State<MyApp> {
   );
 
   Future<void> _addText(SavedText text) async {
-    _texts = [..._texts, text];
+    setState(() {
+      _texts = [..._texts, text];
+    });
     return saveTexts(_texts);
   }
 
   Future<void> _updateText(SavedText updated) async {
-    _texts = _texts
+    setState(() {
+      _texts = _texts
         .map((text) => text.id == updated.id ? updated : text)
         .toList();
+    });
     return saveTexts(_texts);
   }
 
   Future<void> _deleteText(SavedText deleted) async {
-    _texts = _texts.where((text) => text.id != deleted.id).toList();
+    setState(() {
+      _texts = _texts.where((text) => text.id != deleted.id).toList();
+    });
     return saveTexts(_texts);
   }
 }
