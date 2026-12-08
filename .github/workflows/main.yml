@@ -7,13 +7,13 @@ on:
 
 jobs:
   check:
-    uses: ./licence_check.yml@GPL & License Compliance Check
+    uses: $/.github/workflows/licence_check.yml
   test:
-    uses ./test.yml@test
+    uses: $/.github/workflows/test.yml
   web:
-    uses: ./pages.yml@build
+    uses: $/.github/workflows/pages.yml
     needs: [check, test]
   apk:
-    uses: ./build_apk.yaml@build
+    uses: $/.github/workflows/build_apk.yml
     needs: [check, test]
   
