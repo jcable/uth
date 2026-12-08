@@ -6,6 +6,8 @@ on:
       - test
       - GPL & License Compliance Check
     branches: [main]
+    types:
+      - completed
 
 permissions:
   contents: read
