@@ -12,6 +12,7 @@ import 'package:mocktail/mocktail.dart';
 import 'package:plugin_platform_interface/plugin_platform_interface.dart';
 
 import 'package:uth/main.dart';
+import 'package:uth/text_store.dart';
 
 class MockFilePicker extends Mock
     with MockPlatformInterfaceMixin
@@ -27,6 +28,7 @@ void main() {
     TestWidgetsFlutterBinding.ensureInitialized();
     SharedPreferences.setMockInitialValues({});
     registerFallbackValue(dummybytes);
+    initSP();
   });
 
   testWidgets('a named text can be created and opened', (tester) async {
