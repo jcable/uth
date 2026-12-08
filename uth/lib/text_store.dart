@@ -16,8 +16,8 @@ Future<List<SavedText>?> loadTexts() async {
 }
 
 Future<void> saveTexts(List<SavedText> texts) async {
-  prefs.setStringList('saved_texts', texts.map((st) => st.name).toList());
+  await prefs.setStringList('saved_texts', texts.map((st) => st.name).toList());
   for (final text in texts) {
-    prefs.setString(text.name, text.toJson());
+    await prefs.setString(text.name, text.toJson());
   }
 }
