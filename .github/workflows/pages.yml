@@ -3,8 +3,11 @@ permissions:
   pages: write
   id-token: write
 on:
-  push:
-    branches: [ main ]
+  workflow_run:
+    workflows: 
+      - test
+      - GPL & License Compliance Check
+    branches: [main]
 
 jobs:
   build:
