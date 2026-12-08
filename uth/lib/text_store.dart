@@ -7,12 +7,12 @@ Future<void> initSP() async {
   prefs = await SharedPreferences.getInstance();
 }
 
-List<SavedText>? loadTexts() {
+List<SavedText> loadTexts() {
   final List<String>? keys = prefs.getStringList('saved_texts');
   if (keys != null) { 
     return keys.map((key) => SavedText.fromJson(prefs.getString(key)??'')).toList();
   }
-  return null;
+  return [];
 }
 
 Future<void> saveTexts(List<SavedText> texts) async {
