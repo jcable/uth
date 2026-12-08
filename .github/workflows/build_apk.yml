@@ -1,4 +1,4 @@
-name: test and build
+name: build apk
 
 on:
   workflow_run:
