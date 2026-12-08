@@ -9,7 +9,7 @@ import 'package:uth/text_store.dart';
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
   SharedPreferences.setMockInitialValues({});
-
+  initSP();
 
   test('load loads nothing in an empty store', () async {
     List<SavedText>? texts = await loadTexts();
