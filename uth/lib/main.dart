@@ -33,19 +33,12 @@ class _MyAppState extends State<MyApp> {
   List<SavedText> _texts = [];
   bool _loading = true;
   String? _error;
-  final ValueNotifier<int> _detailPageRevision = ValueNotifier<int>(0);
 
   @override
   void initState() {
     super.initState();
     loadTexts();
     _loading = false;
-  }
-
-  @override
-  void dispose() {
-    _detailPageRevision.dispose();
-    super.dispose();
   }
 
   @override
@@ -75,33 +68,21 @@ class _MyAppState extends State<MyApp> {
             onErrorChanged: (error) => _setState(() => _error = error),
           ),
   );
-  // onBack, onAddTranscript,
-
-  void _setState(VoidCallback callback) {
-    setState(callback);
-    _detailPageRevision.value++;
-  }
 
   Future<void> _addText(SavedText text) async {
-    _setState(() {
-      _texts = [..._texts, text];
-    });
-    await saveTexts(_texts);
+    _texts = [..._texts, text];
+    return saveTexts(_texts);
   }
 
   Future<void> _updateText(SavedText updated) async {
-    _setState(() {
-      _texts = _texts
-          .map((text) => text.id == updated.id ? updated : text)
-          .toList();
-    });
-    await saveTexts(_texts);
+    _texts = _texts
+        .map((text) => text.id == updated.id ? updated : text)
+        .toList();
+    return saveTexts(_texts);
   }
 
   Future<void> _deleteText(SavedText deleted) async {
-    _setState(() {
-      _texts = _texts.where((text) => text.id != deleted.id).toList();
-    });
-    await saveTexts(_texts);
+    _texts = _texts.where((text) => text.id != deleted.id).toList();
+    return saveTexts(_texts);
   }
 }
