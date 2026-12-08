@@ -46,6 +46,7 @@ MaterialApp makeApp(SavedText text, {bool darkMode = false}) {
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
   SharedPreferences.setMockInitialValues({});
+  initSP();
 
   testWidgets('light mode uses normal comparison highlight colors', (
     tester,
