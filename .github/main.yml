@@ -1,0 +1,19 @@
+name: Test and Build
+
+on:
+  push:
+    branches:
+      - main
+
+jobs:
+  check:
+    uses: ./licence_check.yml@GPL & License Compliance Check
+  test:
+    uses ./test.yml@test
+  web:
+    uses: ./pages.yml@build
+    needs: [check, test]
+  apk:
+    uses: ./build_apk.yaml@build
+    needs: [check, test]
+  

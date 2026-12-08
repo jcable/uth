@@ -1,11 +1,7 @@
 name: GPL & License Compliance Check
 
 on:
-  pull_request:
-    branches: [ main, develop ]
-  push:
-    branches: [ main ]
-
+  workflow_call:
 jobs:
   scan-licenses:
     runs-on: ubuntu-latest

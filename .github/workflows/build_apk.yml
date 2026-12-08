@@ -1,19 +1,13 @@
 name: build apk
 
 on:
-  workflow_run:
-    workflows: 
-      - test
-      - GPL & License Compliance Check
-    branches: [main]
-    types:
-      - completed
+  workflow_call:
 
 permissions:
   contents: read
 
 jobs:
-  build-apks:
+  build:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7.0.1
