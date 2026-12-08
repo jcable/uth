@@ -1,5 +1,8 @@
 name: Test and Build
-
+permissions:
+  pages: write
+  id-token: write
+  contents: read
 on:
   push:
     branches:
