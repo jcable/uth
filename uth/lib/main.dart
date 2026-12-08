@@ -61,11 +61,11 @@ class _MyAppState extends State<MyApp> {
             texts: _texts,
             error: _error,
             onDarkModeChanged: (value) => setState(() => _darkMode = value),
-            onErrorDismissed: () => _setState(() => _error = null),
+            onErrorDismissed: () => setState(() => _error = null),
             onAddText: _addText,
             onUpdateText: _updateText,
             onTextDeleted: _deleteText,
-            onErrorChanged: (error) => _setState(() => _error = error),
+            onErrorChanged: (error) => setState(() => _error = error),
           ),
   );
 
