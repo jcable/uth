@@ -30,7 +30,7 @@ Future<void> main() async {
     );
     List<SavedText> texts = loadTexts();
 
-    expect(texts!.length, 1);
+    expect(texts.length, 1);
   });
     test('saves t to a store', () async {
     final s = SavedText(id: '0', name: 't0', content: 'Read the old text.', transcript: 'Read the old text.');

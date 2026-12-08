@@ -30,14 +30,14 @@ class MyApp extends StatefulWidget {
 
 class _MyAppState extends State<MyApp> {
   bool _darkMode = false;
-  List<SavedText> _texts = [];
+  late List<SavedText> _texts;
   bool _loading = true;
   String? _error;
 
   @override
   void initState() {
     super.initState();
-    loadTexts();
+    _texts = loadTexts();
     _loading = false;
   }
 
